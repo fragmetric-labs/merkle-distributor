@@ -19,9 +19,9 @@ pub enum AirdropCategory {
 pub struct CsvEntry {
     /// Pubkey of the claimant; will be responsible for signing the claim
     pub pubkey: String,
-    /// amount unlocked, (ui amount)
+    /// amount unlocked, (denominated amount)
     pub amount_unlocked: u64,
-    /// amount locked, (ui amount)
+    /// amount locked, (denominated amount)
     pub amount_locked: u64,
     /// Category
     pub category: AirdropCategory,

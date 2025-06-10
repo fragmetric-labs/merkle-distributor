@@ -81,21 +81,18 @@ impl From<CsvEntry> for TreeNode {
             total_locked_validator: 0,
         };
 
-        // CSV entry uses UI amounts; we convert to native amounts here
-        let amount_unlocked = ui_amount_to_token_amount(entry.amount_unlocked);
-        let amount_locked = ui_amount_to_token_amount(entry.amount_locked);
         match entry.category {
             AirdropCategory::Staker => {
-                node.total_unlocked_staker = amount_unlocked;
-                node.total_locked_staker = amount_locked;
+                node.total_unlocked_staker = entry.amount_unlocked;
+                node.total_locked_staker = entry.amount_locked;
             }
             AirdropCategory::Validator => {
-                node.total_unlocked_validator = amount_unlocked;
-                node.total_locked_validator = amount_locked;
+                node.total_unlocked_validator = entry.amount_unlocked;
+                node.total_locked_validator = entry.amount_locked;
             }
             AirdropCategory::Searcher => {
-                node.total_unlocked_searcher = amount_unlocked;
-                node.total_locked_searcher = amount_locked;
+                node.total_unlocked_searcher = entry.amount_unlocked;
+                node.total_locked_searcher = entry.amount_locked;
             }
         }
         node
